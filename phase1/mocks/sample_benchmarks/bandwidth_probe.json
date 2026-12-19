@@ -1,0 +1,15 @@
+{
+  "benchmark": "bandwidth_probe",
+  "unit": "gbps",
+  "measurements": [
+    {"bandwidth_gbps": 674.0, "bytes_per_second": 674000000000.0, "bytes_read_per_second": 337000000000.0, "bytes_write_per_second": 337000000000.0},
+    {"bandwidth_gbps": 679.0, "bytes_per_second": 679000000000.0, "bytes_read_per_second": 339500000000.0, "bytes_write_per_second": 339500000000.0},
+    {"bandwidth_gbps": 676.0, "bytes_per_second": 676000000000.0, "bytes_read_per_second": 338000000000.0, "bytes_write_per_second": 338000000000.0},
+    {"bandwidth_gbps": 680.0, "bytes_per_second": 680000000000.0, "bytes_read_per_second": 340000000000.0, "bytes_write_per_second": 340000000000.0},
+    {"bandwidth_gbps": 677.0, "bytes_per_second": 677000000000.0, "bytes_read_per_second": 338500000000.0, "bytes_write_per_second": 338500000000.0}
+  ],
+  "metadata": {
+    "probe": "streaming_copy",
+    "mode": "mock"
+  }
+}

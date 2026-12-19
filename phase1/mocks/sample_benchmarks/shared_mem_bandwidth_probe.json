@@ -1,0 +1,15 @@
+{
+  "benchmark": "shared_memory_bandwidth_probe",
+  "unit": "gbps",
+  "measurements": [
+    {"bandwidth_gbps": 12820.0, "bytes_moved": 274877906944},
+    {"bandwidth_gbps": 12910.0, "bytes_moved": 274877906944},
+    {"bandwidth_gbps": 12875.0, "bytes_moved": 274877906944},
+    {"bandwidth_gbps": 12940.0, "bytes_moved": 274877906944},
+    {"bandwidth_gbps": 12890.0, "bytes_moved": 274877906944}
+  ],
+  "metadata": {
+    "probe": "shared_memory_streaming",
+    "mode": "mock"
+  }
+}

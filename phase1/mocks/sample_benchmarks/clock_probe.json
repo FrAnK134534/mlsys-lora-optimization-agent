@@ -1,0 +1,15 @@
+{
+  "benchmark": "clock_probe",
+  "unit": "mhz",
+  "measurements": [
+    {"clock_mhz": 824.0, "elapsed_ms": 17.2},
+    {"clock_mhz": 828.0, "elapsed_ms": 17.1},
+    {"clock_mhz": 826.0, "elapsed_ms": 17.1},
+    {"clock_mhz": 825.0, "elapsed_ms": 17.2},
+    {"clock_mhz": 827.0, "elapsed_ms": 17.1}
+  ],
+  "metadata": {
+    "probe": "sustained_fma",
+    "mode": "mock"
+  }
+}

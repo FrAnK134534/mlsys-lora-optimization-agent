@@ -1,0 +1,11 @@
+ID,Process ID,Process Name,Host Name,Kernel Name,Context,Stream,Section Name,Metric Name,Metric Unit,Metric Value
+1,4321,sample_workload,localhost,sgemm_like_kernel,1,7,MemoryWorkloadAnalysis,dram__throughput.avg.pct_of_peak_sustained_elapsed,%,84.2
+2,4321,sample_workload,localhost,sgemm_like_kernel,1,7,MemoryWorkloadAnalysis,l2__throughput.avg.pct_of_peak_sustained_elapsed,%,77.5
+3,4321,sample_workload,localhost,sgemm_like_kernel,1,7,SpeedOfLight,sm__throughput.avg.pct_of_peak_sustained_elapsed,%,52.4
+4,4321,sample_workload,localhost,sgemm_like_kernel,1,7,SpeedOfLight,gpu__compute_memory_throughput.avg.pct_of_peak_sustained_elapsed,%,79.1
+5,4321,sample_workload,localhost,sgemm_like_kernel,1,7,ComputeWorkloadAnalysis,sm__pipe_tensor_op_hmma_cycle_active.avg.pct_of_peak_sustained_active,%,9.6
+6,4321,sample_workload,localhost,sgemm_like_kernel,1,7,ComputeWorkloadAnalysis,sm__pipe_fma_cycles_active.avg.pct_of_peak_sustained_active,%,33.8
+7,4321,sample_workload,localhost,sgemm_like_kernel,1,7,SchedulerStats,sm__maximum_warps_per_active_cycle_pct,%,71.0
+8,4321,sample_workload,localhost,sgemm_like_kernel,1,7,SchedulerStats,sm__warps_active.avg.pct_of_peak_sustained_active,%,42.3
+9,4321,sample_workload,localhost,sgemm_like_kernel,1,7,MemoryWorkloadAnalysis,dram__bytes_read.sum.per_second,byte/s,987000000000.0
+10,4321,sample_workload,localhost,sgemm_like_kernel,1,7,LaunchStats,launch__sm_count,count,82

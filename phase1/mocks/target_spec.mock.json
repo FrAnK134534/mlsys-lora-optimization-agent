@@ -1,0 +1,8 @@
+{
+  "targets": [
+    "dram_latency_cycles",
+    "actual_boost_clock_mhz",
+    "bottleneck_analysis"
+  ],
+  "run": "./sample_workload"
+}

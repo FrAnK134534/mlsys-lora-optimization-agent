@@ -1,0 +1,23 @@
+{
+  "benchmark": "generic_hardware_metric_probe",
+  "unit": "arbitrary",
+  "measurements": [
+    {
+      "generic_value": 1.0,
+      "elapsed_ms": 1.0,
+      "blocks_launched": 64,
+      "threads_per_block": 128
+    },
+    {
+      "generic_value": 1.1,
+      "elapsed_ms": 1.1,
+      "blocks_launched": 64,
+      "threads_per_block": 128
+    }
+  ],
+  "metadata": {
+    "probe": "generic_hardware_metric_probe",
+    "mode": "mock",
+    "warning": "generic fallback result is low confidence"
+  }
+}

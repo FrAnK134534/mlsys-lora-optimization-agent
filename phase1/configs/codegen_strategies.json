@@ -1,0 +1,345 @@
+{
+  "strategies": {
+    "pointer_chasing_latency": {
+      "probe_family": "pointer_chasing_latency",
+      "design_brief": "Generate a global-memory pointer-chasing micro-benchmark that serializes dependent loads so the measured cycles reflect long-latency memory access rather than throughput.",
+      "constraints": [
+        "Accept --json and emit machine-readable JSON only.",
+        "Use dependent pointer chasing with a single-lane serialized access path.",
+        "Choose a working set large enough to likely bypass private caches.",
+        "Report per-run latency in cycles and include working_set_bytes in the measurements."
+      ],
+      "expected_measurements": [
+        "latency_cycles",
+        "working_set_bytes",
+        "iterations"
+      ],
+      "compiler_flags": ["-O3", "-std=c++17"],
+      "warmup_runs": 1,
+      "repeat_runs": 5,
+      "max_codegen_attempts": 2,
+      "output_unit": "cycles",
+      "value_key": "latency_cycles",
+      "mock_output": "phase1/mocks/sample_benchmarks/pointer_chasing_latency.json",
+      "generator_hints": {
+        "working_set_kb": 16384,
+        "iterations": 1048576,
+        "stride_elements": 32
+      },
+      "ncu_assist": {
+        "enabled": true,
+        "metric_set": "roofline_core"
+      }
+    },
+    "l2_cache_size_sweep": {
+      "probe_family": "cache_size_sweep",
+      "design_brief": "Generate a size-sweep benchmark that measures pointer-chasing latency at increasing working-set sizes and lets the analyzer detect the L2 latency cliff.",
+      "constraints": [
+        "Accept --json and emit machine-readable JSON only.",
+        "Sweep multiple working set sizes in KB and report latency_cycles per sweep point.",
+        "Use dependent accesses so latency changes are visible.",
+        "Do not directly hardcode the final L2 capacity in the source."
+      ],
+      "expected_measurements": [
+        "size_kb",
+        "latency_cycles"
+      ],
+      "compiler_flags": ["-O3", "-std=c++17"],
+      "warmup_runs": 1,
+      "repeat_runs": 3,
+      "max_codegen_attempts": 2,
+      "output_unit": "kb",
+      "value_key": "estimated_l2_kb",
+      "mock_output": "phase1/mocks/sample_benchmarks/l2_size_probe.json",
+      "generator_hints": {
+        "size_sweep_kb": [32, 64, 128, 256, 512, 1024, 2048, 4096, 6144, 8192, 12288, 16384],
+        "iterations": 262144
+      },
+      "ncu_assist": {
+        "enabled": false
+      }
+    },
+    "sustained_clock_probe": {
+      "probe_family": "sustained_clock_probe",
+      "design_brief": "Generate a compute-heavy FMA workload that sustains SM activity long enough to estimate actual stable clock from cycle counts and wall time.",
+      "constraints": [
+        "Accept --json and emit machine-readable JSON only.",
+        "Measure both elapsed time and cycle counts.",
+        "Use a compute-heavy kernel with enough active work to stabilize clocks.",
+        "Report per-run clock_mhz."
+      ],
+      "expected_measurements": [
+        "clock_mhz",
+        "elapsed_ms",
+        "cycles"
+      ],
+      "compiler_flags": ["-O3", "-std=c++17"],
+      "warmup_runs": 1,
+      "repeat_runs": 5,
+      "max_codegen_attempts": 2,
+      "output_unit": "mhz",
+      "value_key": "clock_mhz",
+      "mock_output": "phase1/mocks/sample_benchmarks/clock_probe.json",
+      "generator_hints": {
+        "blocks": 128,
+        "threads": 256,
+        "iterations": 1048576
+      },
+      "ncu_assist": {
+        "enabled": true,
+        "metric_set": "roofline_core"
+      }
+    },
+    "global_bandwidth_probe": {
+      "probe_family": "global_bandwidth_probe",
+      "design_brief": "Generate a streaming global-memory bandwidth benchmark that copies or scales large arrays and reports achieved GB/s over repeated runs.",
+      "constraints": [
+        "Accept --json and emit machine-readable JSON only.",
+        "Move enough bytes to approximate sustained throughput rather than launch overhead.",
+        "Report per-run bandwidth_gbps and bytes_moved."
+      ],
+      "expected_measurements": [
+        "bandwidth_gbps",
+        "bytes_moved"
+      ],
+      "compiler_flags": ["-O3", "-std=c++17"],
+      "warmup_runs": 1,
+      "repeat_runs": 5,
+      "max_codegen_attempts": 2,
+      "output_unit": "gbps",
+      "value_key": "bandwidth_gbps",
+      "mock_output": "phase1/mocks/sample_benchmarks/bandwidth_probe.json",
+      "generator_hints": {
+        "element_count": 16777216,
+        "repeat_inner": 20
+      },
+      "ncu_assist": {
+        "enabled": true,
+        "metric_set": "roofline_core"
+      }
+    },
+    "dram_bytes_read_per_second_probe": {
+      "probe_family": "global_bandwidth_probe",
+      "design_brief": "Generate a streaming global-memory benchmark and report the sustained DRAM read byte rate in bytes per second.",
+      "constraints": [
+        "Accept --json and emit machine-readable JSON only.",
+        "Move enough bytes to approximate sustained throughput rather than launch overhead.",
+        "Report bytes_read_per_second directly in the measurements."
+      ],
+      "expected_measurements": [
+        "bytes_read_per_second",
+        "bytes_write_per_second",
+        "bytes_per_second"
+      ],
+      "compiler_flags": ["-O3", "-std=c++17"],
+      "warmup_runs": 1,
+      "repeat_runs": 5,
+      "max_codegen_attempts": 2,
+      "output_unit": "bytes_per_second",
+      "value_key": "bytes_read_per_second",
+      "mock_output": "phase1/mocks/sample_benchmarks/bandwidth_probe.json",
+      "generator_hints": {
+        "element_count": 16777216,
+        "repeat_inner": 20
+      },
+      "ncu_assist": {
+        "enabled": false
+      }
+    },
+    "dram_bytes_write_per_second_probe": {
+      "probe_family": "global_bandwidth_probe",
+      "design_brief": "Generate a streaming global-memory benchmark and report the sustained DRAM write byte rate in bytes per second.",
+      "constraints": [
+        "Accept --json and emit machine-readable JSON only.",
+        "Move enough bytes to approximate sustained throughput rather than launch overhead.",
+        "Report bytes_write_per_second directly in the measurements."
+      ],
+      "expected_measurements": [
+        "bytes_read_per_second",
+        "bytes_write_per_second",
+        "bytes_per_second"
+      ],
+      "compiler_flags": ["-O3", "-std=c++17"],
+      "warmup_runs": 1,
+      "repeat_runs": 5,
+      "max_codegen_attempts": 2,
+      "output_unit": "bytes_per_second",
+      "value_key": "bytes_write_per_second",
+      "mock_output": "phase1/mocks/sample_benchmarks/bandwidth_probe.json",
+      "generator_hints": {
+        "element_count": 16777216,
+        "repeat_inner": 20
+      },
+      "ncu_assist": {
+        "enabled": false
+      }
+    },
+    "dram_bytes_total_per_second_probe": {
+      "probe_family": "global_bandwidth_probe",
+      "design_brief": "Generate a streaming global-memory benchmark and report the sustained total DRAM byte rate in bytes per second.",
+      "constraints": [
+        "Accept --json and emit machine-readable JSON only.",
+        "Move enough bytes to approximate sustained throughput rather than launch overhead.",
+        "Report bytes_per_second directly in the measurements."
+      ],
+      "expected_measurements": [
+        "bytes_read_per_second",
+        "bytes_write_per_second",
+        "bytes_per_second"
+      ],
+      "compiler_flags": ["-O3", "-std=c++17"],
+      "warmup_runs": 1,
+      "repeat_runs": 5,
+      "max_codegen_attempts": 2,
+      "output_unit": "bytes_per_second",
+      "value_key": "bytes_per_second",
+      "mock_output": "phase1/mocks/sample_benchmarks/bandwidth_probe.json",
+      "generator_hints": {
+        "element_count": 16777216,
+        "repeat_inner": 20
+      },
+      "ncu_assist": {
+        "enabled": false
+      }
+    },
+    "shared_memory_bandwidth_probe": {
+      "probe_family": "shared_memory_bandwidth_probe",
+      "design_brief": "Generate a shared-memory throughput benchmark that repeatedly stages and accumulates shared-memory accesses to estimate effective GB/s.",
+      "constraints": [
+        "Accept --json and emit machine-readable JSON only.",
+        "Use repeated shared-memory loads/stores inside the kernel.",
+        "Report per-run bandwidth_gbps."
+      ],
+      "expected_measurements": [
+        "bandwidth_gbps",
+        "bytes_moved"
+      ],
+      "compiler_flags": ["-O3", "-std=c++17"],
+      "warmup_runs": 1,
+      "repeat_runs": 5,
+      "max_codegen_attempts": 2,
+      "output_unit": "gbps",
+      "value_key": "bandwidth_gbps",
+      "mock_output": "phase1/mocks/sample_benchmarks/shared_mem_bandwidth_probe.json",
+      "generator_hints": {
+        "blocks": 64,
+        "threads": 256,
+        "iterations": 262144
+      },
+      "ncu_assist": {
+        "enabled": false
+      }
+    },
+    "shared_bank_conflict_probe": {
+      "probe_family": "bank_conflict_probe",
+      "design_brief": "Generate a pair of shared-memory experiments, one conflict-free and one intentionally conflicting, then estimate the penalty in cycles.",
+      "constraints": [
+        "Accept --json and emit machine-readable JSON only.",
+        "Run a conflict-free baseline and a high-conflict variant.",
+        "Report conflict_cycles, no_conflict_cycles, and penalty_cycles."
+      ],
+      "expected_measurements": [
+        "penalty_cycles",
+        "no_conflict_cycles",
+        "conflict_cycles"
+      ],
+      "compiler_flags": ["-O3", "-std=c++17"],
+      "warmup_runs": 1,
+      "repeat_runs": 3,
+      "max_codegen_attempts": 2,
+      "output_unit": "cycles",
+      "value_key": "penalty_cycles",
+      "mock_output": "phase1/mocks/sample_benchmarks/bank_conflict_probe.json",
+      "generator_hints": {
+        "threads": 256,
+        "iterations": 65536
+      },
+      "ncu_assist": {
+        "enabled": false
+      }
+    },
+    "launch_sm_count_probe": {
+      "probe_family": "sm_count_probe",
+      "design_brief": "Generate a CUDA micro-benchmark that launches enough resident work to touch many SMs, records each block's SM ID, and reports the number of unique SM IDs observed during the launch.",
+      "constraints": [
+        "Accept --json and emit machine-readable JSON only.",
+        "Use device-side SM ID observation rather than a static lookup table.",
+        "Launch substantially more blocks than the expected SM count so the scheduler can cover the machine.",
+        "Report sm_count and include auxiliary launch metadata such as blocks_launched."
+      ],
+      "expected_measurements": [
+        "sm_count",
+        "blocks_launched",
+        "threads_per_block",
+        "device_property_sm_count"
+      ],
+      "compiler_flags": ["-O3", "-std=c++17"],
+      "warmup_runs": 1,
+      "repeat_runs": 3,
+      "max_codegen_attempts": 2,
+      "output_unit": "count",
+      "value_key": "sm_count",
+      "mock_output": "phase1/mocks/sample_benchmarks/launch_sm_count_probe.json",
+      "generator_hints": {
+        "threads": 128,
+        "blocks_per_sm": 8,
+        "iterations": 65536
+      },
+      "ncu_assist": {
+        "enabled": false
+      }
+    },
+    "generic_hardware_metric_probe": {
+      "probe_family": "generic_hardware_metric_probe",
+      "design_brief": "Generate a lightweight CUDA hardware probe for an unfamiliar target. The benchmark should execute a real CUDA kernel, collect timing or occupancy-like evidence, and report a generic numeric value rather than failing at planning time.",
+      "constraints": [
+        "Accept --json and emit machine-readable JSON only.",
+        "Do not use GPU model lookup tables or hardcoded architecture answers.",
+        "Run at least one CUDA kernel and report generic_value plus elapsed_ms.",
+        "Include notes in metadata that this is a low-confidence generic fallback."
+      ],
+      "expected_measurements": [
+        "generic_value",
+        "elapsed_ms",
+        "blocks_launched",
+        "threads_per_block"
+      ],
+      "compiler_flags": ["-O3", "-std=c++17"],
+      "warmup_runs": 1,
+      "repeat_runs": 2,
+      "max_codegen_attempts": 1,
+      "output_unit": "arbitrary",
+      "value_key": "generic_value",
+      "mock_output": "phase1/mocks/sample_benchmarks/generic_hardware_metric_probe.json",
+      "generator_hints": {
+        "blocks": 64,
+        "threads": 128,
+        "iterations": 262144
+      },
+      "ncu_assist": {
+        "enabled": false
+      }
+    },
+    "fb_bus_width_infer_probe": {
+      "probe_family": "inferred_bus_width_probe",
+      "design_brief": "Infer framebuffer bus width from previously measured memory bandwidth and memory frequency when direct CUDA attribute access is unavailable or unreliable.",
+      "constraints": [
+        "Do not use cudaDevAttrMemoryBusWidth.",
+        "Prefer reusing existing measured targets such as dram read/write bandwidth and memory frequency.",
+        "Emit a structured numeric estimate with explicit low confidence and explanatory notes."
+      ],
+      "expected_measurements": [
+        "bus_width_bits"
+      ],
+      "compiler_flags": [],
+      "warmup_runs": 0,
+      "repeat_runs": 1,
+      "max_codegen_attempts": 1,
+      "output_unit": "bits",
+      "value_key": "bus_width_bits",
+      "ncu_assist": {
+        "enabled": false
+      }
+    }
+  }
+}

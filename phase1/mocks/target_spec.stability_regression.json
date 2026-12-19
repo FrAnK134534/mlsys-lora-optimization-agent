@@ -1,0 +1,7 @@
+{
+  "targets": [
+    "dram__bytes_write.sum.per_second",
+    "device__attribute_max_mem_frequency_khz",
+    "device__attribute_fb_bus_width"
+  ]
+}

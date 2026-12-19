@@ -1,0 +1,72 @@
+{
+  "exact_targets": {
+    "dram_latency_cycles": {
+      "route": "benchmark",
+      "strategy": "pointer_chasing_latency"
+    },
+    "actual_boost_clock_mhz": {
+      "route": "benchmark",
+      "strategy": "sustained_clock_probe"
+    },
+    "device__attribute_max_gpu_frequency_khz": {
+      "route": "benchmark",
+      "strategy": "sustained_clock_probe"
+    },
+    "dram__bytes_read.sum.per_second": {
+      "route": "benchmark",
+      "strategy": "dram_bytes_read_per_second_probe"
+    },
+    "dram__bytes_write.sum.per_second": {
+      "route": "benchmark",
+      "strategy": "dram_bytes_write_per_second_probe"
+    },
+    "dram__bytes.sum.per_second": {
+      "route": "benchmark",
+      "strategy": "dram_bytes_total_per_second_probe"
+    },
+    "global_mem_bandwidth_gbps": {
+      "route": "benchmark",
+      "strategy": "global_bandwidth_probe"
+    },
+    "shared_mem_bandwidth_gbps": {
+      "route": "benchmark",
+      "strategy": "shared_memory_bandwidth_probe"
+    },
+    "l2_cache_capacity_kb": {
+      "route": "benchmark",
+      "strategy": "l2_cache_size_sweep"
+    },
+    "bank_conflict_penalty_cycles": {
+      "route": "benchmark",
+      "strategy": "shared_bank_conflict_probe"
+    },
+    "launch__sm_count": {
+      "route": "benchmark",
+      "strategy": "launch_sm_count_probe"
+    },
+    "device__attribute_fb_bus_width": {
+      "route": "benchmark",
+      "strategy": "fb_bus_width_infer_probe"
+    },
+    "operator_profile": {
+      "route": "profiling",
+      "strategy": "operator_profile",
+      "metric_set": "roofline_core",
+      "mock_output": "phase1/mocks/sample_ncu/sample_profile.csv"
+    },
+    "bottleneck_analysis": {
+      "route": "profiling",
+      "strategy": "bottleneck_analysis",
+      "metric_set": "roofline_core",
+      "mock_output": "phase1/mocks/sample_ncu/sample_profile.csv"
+    }
+  },
+  "prefix_targets": {
+    "profile:": {
+      "route": "profiling",
+      "strategy": "operator_profile",
+      "metric_set": "roofline_core",
+      "mock_output": "phase1/mocks/sample_ncu/sample_profile.csv"
+    }
+  }
+}

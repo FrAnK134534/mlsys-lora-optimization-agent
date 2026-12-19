@@ -1,0 +1,13 @@
+{
+  "benchmark": "bank_conflict_probe",
+  "unit": "cycles",
+  "measurements": [
+    {"penalty_cycles": 27.0},
+    {"penalty_cycles": 28.0},
+    {"penalty_cycles": 29.0}
+  ],
+  "metadata": {
+    "probe": "shared_memory_bank_conflict",
+    "mode": "mock"
+  }
+}

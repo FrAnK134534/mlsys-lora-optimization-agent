@@ -1,0 +1,15 @@
+{
+  "benchmark": "pointer_chasing_latency",
+  "unit": "cycles",
+  "measurements": [
+    {"latency_cycles": 438.0, "working_set_bytes": 16777216, "stride_elements": 32},
+    {"latency_cycles": 441.0, "working_set_bytes": 16777216, "stride_elements": 32},
+    {"latency_cycles": 443.0, "working_set_bytes": 16777216, "stride_elements": 32},
+    {"latency_cycles": 442.0, "working_set_bytes": 16777216, "stride_elements": 32},
+    {"latency_cycles": 440.0, "working_set_bytes": 16777216, "stride_elements": 32}
+  ],
+  "metadata": {
+    "probe": "global_pointer_chasing",
+    "mode": "mock"
+  }
+}

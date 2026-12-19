@@ -1,0 +1,16 @@
+{
+  "benchmark": "launch_sm_count_probe",
+  "unit": "count",
+  "measurements": [
+    {
+      "sm_count": 82,
+      "blocks_launched": 656,
+      "threads_per_block": 128,
+      "device_property_sm_count": 82
+    }
+  ],
+  "metadata": {
+    "probe": "launch_sm_count_probe",
+    "mode": "mock"
+  }
+}

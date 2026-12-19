@@ -1,0 +1,9 @@
+{
+  "targets": [
+    "dram_latency_cycles",
+    "l2_cache_capacity_kb",
+    "actual_boost_clock_mhz",
+    "bottleneck_analysis"
+  ],
+  "run": "./bin/sample_workload"
+}

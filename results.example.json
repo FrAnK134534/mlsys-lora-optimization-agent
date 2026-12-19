@@ -1,0 +1,9 @@
+{
+  "dram_latency_cycles": 441,
+  "l2_cache_capacity_kb": 6144,
+  "actual_boost_clock_mhz": 826,
+  "bottleneck_analysis": {
+    "classification": "memory-bound",
+    "primary_bottleneck": "dram_bandwidth"
+  }
+}
